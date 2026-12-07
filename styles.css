@@ -1,0 +1,463 @@
+:root {
+  color-scheme: light;
+  --navy: #001932;
+  --deep-blue: #003b64;
+  --blue: #00639b;
+  --bright-blue: #0087ca;
+  --aqua: #00abe7;
+  --cyan: #00ddf9;
+  --paper: #f5f8f7;
+  --ink: #14324a;
+  --muted: #587182;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem clamp(1.25rem, 5vw, 5rem);
+  background: var(--navy);
+  color: white;
+}
+
+.site-header--overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(180deg, rgb(0 25 50 / 78%), transparent);
+}
+
+.brand {
+  color: white;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand span {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--cyan);
+  font-family: var(--sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+}
+
+.site-nav a {
+  position: relative;
+  padding: 0.65rem 0;
+  color: white;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.22rem;
+  left: 0;
+  height: 2px;
+  background: var(--deep-blue);
+  content: "";
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.site-nav a:focus-visible,
+.brand:focus-visible,
+.text-link:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: flex-end;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgb(0 25 50 / 72%), rgb(0 25 50 / 8%) 75%),
+    linear-gradient(0deg, rgb(0 25 50 / 44%), transparent 58%),
+    url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+  color: white;
+}
+
+.hero-content {
+  width: min(760px, 100%);
+  padding: 9rem clamp(1.5rem, 9vw, 9rem) 8rem;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--aqua);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.hero h1 {
+  max-width: 720px;
+  margin: 0;
+  font-size: clamp(3.5rem, 8.5vw, 7.5rem);
+  letter-spacing: -0.045em;
+}
+
+.hero-copy {
+  max-width: 490px;
+  margin: 1.5rem 0 2rem;
+  color: rgb(255 255 255 / 88%);
+  font-size: 1.05rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--cyan);
+  background: var(--cyan);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.button:hover {
+  background: transparent;
+  color: white;
+}
+
+.schedule-section {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 9vw, 9rem);
+  background: linear-gradient(180deg, #e8f4f6, var(--paper) 35%);
+}
+
+.schedule-section h2,
+.page-intro h1,
+.about-section h2 {
+  margin: 0 0 1.2rem;
+  color: var(--navy);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -0.035em;
+}
+
+.schedule-section p,
+.page-intro p,
+.about-section p {
+  color: var(--muted);
+}
+
+.schedule-frame {
+  width: 100%;
+  min-height: 520px;
+  border: 1px solid #d5e5e9;
+  background: white;
+  box-shadow: 0 24px 70px rgb(0 59 100 / 12%);
+}
+
+.page-main {
+  min-height: 65vh;
+}
+
+.page-intro {
+  padding: clamp(4.5rem, 10vw, 8rem) clamp(1.5rem, 9vw, 9rem) 3.5rem;
+  background: linear-gradient(135deg, #e6f4f6, var(--paper) 70%);
+}
+
+.page-intro h1 {
+  max-width: 850px;
+  margin-bottom: 1rem;
+}
+
+.page-intro p {
+  max-width: 650px;
+  margin: 0;
+}
+
+.teacher-list {
+  padding: 0 clamp(1.5rem, 9vw, 9rem) 5rem;
+}
+
+.teacher-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.75rem 0;
+}
+
+.teacher-card + .teacher-card {
+  border-top: 2px solid var(--deep-blue);
+}
+
+.teacher-card h2 {
+  margin: 0 0 0.3rem;
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.text-link {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-transform: uppercase;
+}
+
+.teacher-card img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 40vw, 440px);
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.teacher-card p {
+  max-width: 760px;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+}
+
+.teacher-page {
+  padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 9vw, 9rem);
+  background: linear-gradient(135deg, #e6f4f6, var(--paper) 55%);
+}
+
+.teacher-profile {
+  display: grid;
+  max-width: 1100px;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin: 0 auto;
+}
+
+.teacher-profile img {
+  width: 100%;
+  max-height: 500px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.teacher-profile h1 {
+  margin: 0 0 1.2rem;
+  color: var(--navy);
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.04em;
+}
+
+.teacher-profile p {
+  max-width: 600px;
+  color: var(--muted);
+}
+
+.teacher-schedule {
+  max-width: 1100px;
+  margin: 4rem auto 0;
+}
+
+.teacher-schedule h2 {
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.teacher-schedule .schedule-frame {
+  min-height: 360px;
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 9vw, 9rem);
+}
+
+.about-copy {
+  max-width: 700px;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+}
+
+.contact-card {
+  align-self: start;
+  padding: 2rem;
+  background: var(--navy);
+  color: white;
+}
+
+.contact-card h2 {
+  margin-top: 0;
+  color: white;
+  font-size: 2rem;
+}
+
+.contact-card p,
+.contact-card a {
+  color: rgb(255 255 255 / 82%);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem clamp(1.5rem, 5vw, 5rem);
+  background: var(--navy);
+  color: white;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+.footer-contact {
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.footer-contact a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    min-height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .site-nav a::after {
+    bottom: 0.1rem;
+  }
+
+  .hero-content {
+    padding: 12rem 1.5rem 5rem;
+  }
+
+  .schedule-section,
+  .teacher-profile,
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-frame {
+    min-height: 400px;
+  }
+
+  .teacher-profile img {
+    max-height: 440px;
+  }
+
+  .about-image {
+    min-height: 280px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
