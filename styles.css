@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+<<<<<<< Updated upstream
   --navy: #001932;
   --deep-blue: #003b64;
   --blue: #00639b;
@@ -9,6 +10,18 @@
   --paper: #f5f8f7;
   --ink: #14324a;
   --muted: #587182;
+=======
+  --amethyst: #390040;
+  --blue: #57879f;
+  --blue-ink: #416d82;
+  --dark-sapphire: #002a3d;
+  --cream: #ccbbbb;
+  --sage: #9ba288;
+  --aqua: #b5f8fe;
+  --paper: #f7f4f2;
+  --ink: var(--amethyst);
+  --muted: #655b66;
+>>>>>>> Stashed changes
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
 }
@@ -68,9 +81,10 @@ a {
   margin-top: 0.3rem;
   color: var(--cyan);
   font-family: var(--sans);
-  font-size: 0.58rem;
+  font-size: 0.8rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .site-nav {
@@ -95,7 +109,11 @@ a {
   bottom: 0.22rem;
   left: 0;
   height: 2px;
+<<<<<<< Updated upstream
   background: var(--deep-blue);
+=======
+  background: var(--dark-sapphire);
+>>>>>>> Stashed changes
   content: "";
   opacity: 0;
   transform: translateY(7px);
@@ -136,9 +154,15 @@ a {
 
 .eyebrow {
   margin: 0 0 1rem;
+<<<<<<< Updated upstream
   color: var(--aqua);
   font-size: 0.76rem;
   font-weight: 600;
+=======
+  color: var(--dark-sapphire) !important;
+  font-size: 1.25rem;
+  font-weight: bold;
+>>>>>>> Stashed changes
   letter-spacing: 0.25em;
   text-transform: uppercase;
 }
@@ -161,8 +185,8 @@ h3 {
 .hero-copy {
   max-width: 490px;
   margin: 1.5rem 0 2rem;
-  color: rgb(255 255 255 / 88%);
-  font-size: 1.05rem;
+  color: black;
+  font-size: 1.1rem;
 }
 
 .button {
