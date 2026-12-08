@@ -43,18 +43,32 @@ a {
   justify-content: space-between;
   gap: 2rem;
   padding: 1rem clamp(1.25rem, 5vw, 5rem);
-  background: var(--navy);
-  color: white;
+  background: var(--blue);
+  color: var(--amethyst);
 }
 
 .site-header--overlay {
   position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(180deg, rgb(0 25 50 / 78%), transparent);
+  background: linear-gradient(180deg, rgb(65 109 130 / 88%), transparent);
+  color: white;
+}
+
+.site-header--overlay .brand,
+.site-header--overlay .site-nav a {
+  color: white;
+}
+
+.site-header--overlay .brand span {
+  color: var(--aqua);
+}
+
+.site-header--overlay .site-nav {
+  margin-left: auto;
 }
 
 .brand {
-  color: white;
+  color: var(--amethyst);
   font-family: var(--serif);
   font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   font-weight: 400;
@@ -67,7 +81,7 @@ a {
 .brand span {
   display: block;
   margin-top: 0.3rem;
-  color: var(--cyan);
+  color: var(--amethyst);
   font-family: var(--sans);
   font-size: 0.8rem;
   letter-spacing: 0.32em;
@@ -84,7 +98,7 @@ a {
 .site-nav a {
   position: relative;
   padding: 0.65rem 0;
-  color: white;
+  color: var(--amethyst);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -114,7 +128,7 @@ a {
 .brand:focus-visible,
 .text-link:focus-visible,
 .button:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--aqua);
   outline-offset: 5px;
 }
 
@@ -125,15 +139,34 @@ a {
   align-items: flex-end;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgb(0 25 50 / 72%), rgb(0 25 50 / 8%) 75%),
-    linear-gradient(0deg, rgb(0 25 50 / 44%), transparent 58%),
-    url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+    linear-gradient(90deg, rgb(65 109 130 / 72%), rgb(65 109 130 / 8%) 75%),
+    linear-gradient(0deg, rgb(65 109 130 / 44%), transparent 58%),
+    url("./assets/hero_image.jpg") center 65% / cover;
   color: white;
 }
 
+.hero::before {
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(0deg, var(--paper), transparent);
+  content: "";
+  pointer-events: none;
+}
+
 .hero-content {
+  position: relative;
+  z-index: 1;
   width: min(760px, 100%);
   padding: 9rem clamp(1.5rem, 9vw, 9rem) 8rem;
+}
+
+.hero-title {
+  position: absolute;
+  z-index: 1;
+  top: 5.5%;
+  left: 5.5%;
+  color: rgb(32, 32, 32);
+  font-size: 6rem;
 }
 
 .eyebrow {
@@ -143,6 +176,22 @@ a {
   font-weight: bold;
   letter-spacing: 0.25em;
   text-transform: uppercase;
+}
+
+.company-subtitle {
+  margin: 0 0 0;
+  font-size: 4rem;
+  text-align: center;
+  font-weight: bold;
+  font-family: var(--serif);
+  color: rgb(32, 32, 32);
+  transform: translateY(-1.25rem);
+}
+
+.mini-subtitle {
+  font-size: 2rem;
+  text-align: center;
+  transform: translateY(-4.5rem);
 }
 
 h1,
@@ -160,6 +209,10 @@ h3 {
   letter-spacing: -0.045em;
 }
 
+.hero .eyebrow {
+  color: var(--aqua);
+}
+
 .hero-copy {
   max-width: 490px;
   margin: 1.5rem 0 2rem;
@@ -173,9 +226,9 @@ h3 {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.4rem;
-  border: 1px solid var(--cyan);
-  background: var(--cyan);
-  color: var(--navy);
+  border: 1px solid var(--aqua);
+  background: var(--aqua);
+  color: var(--amethyst);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -185,8 +238,8 @@ h3 {
 }
 
 .button:hover {
-  background: transparent;
-  color: white;
+  background: var(--amethyst);
+  color: var(--aqua);
 }
 
 .schedule-section {
@@ -196,14 +249,14 @@ h3 {
   align-items: center;
   gap: clamp(2rem, 7vw, 7rem);
   padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 9vw, 9rem);
-  background: linear-gradient(180deg, #e8f4f6, var(--paper) 35%);
+  background: linear-gradient(180deg, var(--paper), #e8efeb 35%, var(--paper));
 }
 
 .schedule-section h2,
 .page-intro h1,
 .about-section h2 {
   margin: 0 0 1.2rem;
-  color: var(--navy);
+  color: var(--amethyst);
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   letter-spacing: -0.035em;
 }
@@ -217,9 +270,9 @@ h3 {
 .schedule-frame {
   width: 100%;
   min-height: 520px;
-  border: 1px solid #d5e5e9;
+  border: 1px solid var(--blue);
   background: white;
-  box-shadow: 0 24px 70px rgb(0 59 100 / 12%);
+  box-shadow: 0 24px 70px rgb(57 0 64 / 12%);
 }
 
 .page-main {
@@ -228,7 +281,7 @@ h3 {
 
 .page-intro {
   padding: clamp(4.5rem, 10vw, 8rem) clamp(1.5rem, 9vw, 9rem) 3.5rem;
-  background: linear-gradient(135deg, #e6f4f6, var(--paper) 70%);
+  background: linear-gradient(135deg, var(--cream), var(--paper) 70%);
 }
 
 .page-intro h1 {
@@ -252,19 +305,19 @@ h3 {
 }
 
 .teacher-card + .teacher-card {
-  border-top: 2px solid var(--deep-blue);
+  border-top: 2px solid var(--sage);
 }
 
 .teacher-card h2 {
   margin: 0 0 0.3rem;
-  color: var(--navy);
+  color: var(--amethyst);
   font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .text-link {
   display: inline-block;
   margin-bottom: 1.4rem;
-  color: var(--blue);
+  color: var(--blue-ink);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -289,7 +342,7 @@ h3 {
 
 .teacher-page {
   padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 9vw, 9rem);
-  background: linear-gradient(135deg, #e6f4f6, var(--paper) 55%);
+  background: linear-gradient(135deg, #e8efeb, var(--paper) 55%);
 }
 
 .teacher-profile {
@@ -310,7 +363,7 @@ h3 {
 
 .teacher-profile h1 {
   margin: 0 0 1.2rem;
-  color: var(--navy);
+  color: var(--amethyst);
   font-size: clamp(3rem, 7vw, 6rem);
   letter-spacing: -0.04em;
 }
@@ -326,7 +379,7 @@ h3 {
 }
 
 .teacher-schedule h2 {
-  color: var(--navy);
+  color: var(--amethyst);
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
@@ -347,7 +400,8 @@ h3 {
 
 .about-image {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   min-height: 360px;
   object-fit: cover;
 }
@@ -355,19 +409,23 @@ h3 {
 .contact-card {
   align-self: start;
   padding: 2rem;
-  background: var(--navy);
-  color: white;
+  background: var(--sage);
+  color: var(--amethyst);
 }
 
 .contact-card h2 {
   margin-top: 0;
-  color: white;
+  color: var(--amethyst);
   font-size: 2rem;
+}
+
+.contact-card .eyebrow {
+  color: var(--amethyst);
 }
 
 .contact-card p,
 .contact-card a {
-  color: rgb(255 255 255 / 82%);
+  color: var(--amethyst);
 }
 
 .site-footer {
@@ -376,8 +434,8 @@ h3 {
   justify-content: space-between;
   gap: 2rem;
   padding: 2.5rem clamp(1.5rem, 5vw, 5rem);
-  background: var(--navy);
-  color: white;
+  background: var(--blue);
+  color: var(--amethyst);
 }
 
 .footer-brand {
@@ -386,13 +444,13 @@ h3 {
 }
 
 .footer-contact {
-  color: rgb(255 255 255 / 78%);
+  color: var(--amethyst);
   font-size: 0.88rem;
   text-align: right;
 }
 
 .footer-contact a {
-  color: var(--cyan);
+  color: var(--amethyst);
   text-decoration: none;
 }
 
@@ -422,6 +480,12 @@ h3 {
 
   .hero-content {
     padding: 12rem 1.5rem 5rem;
+  }
+
+  .hero-title {
+    top: 8rem;
+    right: 1.5rem;
+    left: 1.5rem;
   }
 
   .schedule-section,
