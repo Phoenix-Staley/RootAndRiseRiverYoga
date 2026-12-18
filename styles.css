@@ -295,7 +295,7 @@ h3 {
 }
 
 .teacher-list {
-  padding: 0 clamp(1.5rem, 9vw, 9rem) 5rem;
+  padding: 0 clamp(1.5rem, 9vw, 9rem);
 }
 
 .teacher-card {
@@ -308,15 +308,98 @@ h3 {
   border-top: 2px solid var(--sage);
 }
 
+.special-guests {
+  padding: 0 clamp(1.5rem, 9vw, 9rem) 5rem;
+}
+
+.special-guests h2 {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 2.75rem;
+  border-top: 4px solid var(--sage);
+  color: var(--amethyst);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  text-align: center;
+}
+
+.guest-list {
+  display: grid;
+  max-width: 1000px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 2.75rem auto 0;
+}
+
+.guest-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 4px solid var(--sage);
+  background: white;
+  border-radius: 1rem;
+}
+
+.guest-card h3 {
+  margin: 0 0 1.5rem;
+  color: var(--amethyst);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.guest-card-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guest-card figure {
+  margin: 0;
+}
+
+.guest-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.guest-card-people img {
+  aspect-ratio: 1 / 2;
+  object-position: center top;
+}
+
+.guest-card figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.guest-card .text-link {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  margin-bottom: 0;
+}
+
 .teacher-card h2 {
-  margin: 0 0 0.3rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
   color: var(--amethyst);
   font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .text-link {
-  display: inline-block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
   margin-bottom: 1.4rem;
+  width: 100%;
+  display: inline-block;
   color: var(--blue-ink);
   font-size: 0.8rem;
   font-weight: 700;
@@ -326,18 +409,28 @@ h3 {
   text-transform: uppercase;
 }
 
+.teacher-profile .text-link {
+  text-align: left;
+}
+
 .teacher-card img {
   display: block;
-  width: 100%;
-  height: clamp(240px, 40vw, 440px);
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  border: solid 5px transparent;
+  border-radius: 1em;
+  height: clamp(240px, 40vw, 540px);
   object-fit: cover;
   object-position: center 38%;
 }
 
 .teacher-card p {
-  max-width: 760px;
-  margin: 1.5rem 0 0;
-  color: var(--muted);
+  text-align: center;
+  margin-left: clamp(5%, 15%, 25%);
+  margin-right: clamp(5%, 15%, 25%);
+  color: var(--amethyst);
+  font-weight: bold;
 }
 
 .teacher-page {
@@ -490,7 +583,8 @@ h3 {
 
   .schedule-section,
   .teacher-profile,
-  .about-section {
+  .about-section,
+  .guest-list {
     grid-template-columns: 1fr;
   }
 
