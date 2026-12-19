@@ -267,12 +267,23 @@ h3 {
   color: var(--muted);
 }
 
-.schedule-frame {
+.schedule-placeholder {
+  display: flex;
   width: 100%;
-  min-height: 520px;
-  border: 1px solid var(--blue);
-  background: white;
+  aspect-ratio: 639 / 450;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--amethyst);
   box-shadow: 0 24px 70px rgb(57 0 64 / 12%);
+}
+
+.schedule-placeholder img {
+  width: 100%;
+  max-width: 639px;
+  max-height: 450px;
+  object-fit: contain;
 }
 
 .page-main {
@@ -476,10 +487,6 @@ h3 {
   font-size: clamp(2rem, 4vw, 3rem);
 }
 
-.teacher-schedule .schedule-frame {
-  min-height: 360px;
-}
-
 .about-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
@@ -586,10 +593,6 @@ h3 {
   .about-section,
   .guest-list {
     grid-template-columns: 1fr;
-  }
-
-  .schedule-frame {
-    min-height: 400px;
   }
 
   .teacher-profile img {
