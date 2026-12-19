@@ -463,6 +463,7 @@ h3 {
   max-height: 500px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  border-radius: 1rem;
 }
 
 .teacher-profile h1 {
