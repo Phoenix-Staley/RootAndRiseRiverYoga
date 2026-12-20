@@ -4,11 +4,13 @@
   --blue: #57879f;
   --blue-ink: #416d82;
   --dark-sapphire: #002a3d;
-  --cream: #ccbbbb;
+  --cream: rgb(185, 170, 170);
   --sage: #9ba288;
   --aqua: #b5f8fe;
-  --paper: #f7f4f2;
+  --paper: #ccbbbb;
   --ink: var(--amethyst);
+  --medium-cream: rgb(180, 160, 160);
+  --dark-cream: rgb(185, 155, 155);
   --muted: #655b66;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
@@ -32,6 +34,10 @@ body {
 
 a {
   color: inherit;
+}
+
+p {
+  font-weight: bold;
 }
 
 .site-header {
@@ -264,7 +270,7 @@ h3 {
 .schedule-section p,
 .page-intro p,
 .about-section p {
-  color: var(--muted);
+  color: var(--amethyst);
 }
 
 .schedule-placeholder {
@@ -288,11 +294,12 @@ h3 {
 
 .page-main {
   min-height: 65vh;
+  background: linear-gradient(115deg, var(--dark-cream) 10%, var(--medium-cream) 20%, var(--cream) 40%, var(--paper) 65%);
 }
 
 .page-intro {
   padding: clamp(4.5rem, 10vw, 8rem) clamp(1.5rem, 9vw, 9rem) 3.5rem;
-  background: linear-gradient(135deg, var(--cream), var(--paper) 70%);
+  background: linear-gradient(135deg, var(--cream), var(--dark-cream) 70%);
 }
 
 .page-intro h1 {
@@ -422,6 +429,70 @@ h3 {
 
 .teacher-profile .text-link {
   text-align: left;
+  width: fit-content;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.teacher-card > .text-link,
+.teacher-profile .text-link {
+  position: relative;
+  isolation: isolate;
+  padding: 0.2rem 0.25rem;
+  color: var(--blue-ink);
+  text-decoration: none;
+  transition: color 300ms ease-in-out;
+}
+
+.teacher-card > .text-link {
+  display: block;
+  width: fit-content;
+}
+
+.teacher-card > .text-link::before,
+.teacher-profile .text-link::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--blue-ink);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease-in-out;
+}
+
+.teacher-card > .text-link::after,
+.teacher-profile .text-link::after {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0;
+  transition: opacity 300ms ease-in-out;
+}
+
+.teacher-card > .text-link:hover,
+.teacher-card > .text-link:focus-visible,
+.teacher-profile .text-link:hover,
+.teacher-profile .text-link:focus-visible {
+  color: var(--paper);
+}
+
+.teacher-card > .text-link:hover::before,
+.teacher-card > .text-link:focus-visible::before,
+.teacher-profile .text-link:hover::before,
+.teacher-profile .text-link:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.teacher-card > .text-link:hover::after,
+.teacher-card > .text-link:focus-visible::after,
+.teacher-profile .text-link:hover::after,
+.teacher-profile .text-link:focus-visible::after {
+  opacity: 1;
 }
 
 .teacher-card img {
@@ -446,7 +517,7 @@ h3 {
 
 .teacher-page {
   padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 9vw, 9rem);
-  background: linear-gradient(135deg, #e8efeb, var(--paper) 55%);
+  background: linear-gradient(135deg, var(--dark-cream) 40%, var(--cream) 60%);
 }
 
 .teacher-profile {
@@ -464,6 +535,10 @@ h3 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 1rem;
+}
+
+.align-center-bottom {
+  object-position: center bottom !important;
 }
 
 .teacher-profile h1 {
@@ -573,6 +648,7 @@ h3 {
   .site-nav a {
     font-size: 0.68rem;
     letter-spacing: 0.04em;
+    font-weight: bold;
   }
 
   .site-nav a::after {
