@@ -263,7 +263,14 @@ h3 {
 .home-schedules {
   display: grid;
   width: 100%;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.schedule-logo {
+  display: block;
+  width: clamp(3.5rem, 7vw, 5rem);
+  height: auto;
+  margin: 0 auto;
 }
 
 .home-schedules yoganearme-widget,
@@ -301,7 +308,7 @@ h3 {
 .tribe-page .teacher-card {
   padding: 2.75rem clamp(1rem, 4vw, 3rem);
   border-bottom: 2px solid #e5cf98;
-  background: linear-gradient(115deg, rgb(255 255 255 / 90%), rgb(239 246 250 / 90%));
+  background: linear-gradient(115deg, rgb(255 255 255 / 90%), #dce8f2);
 }
 
 .tribe-page .teacher-card + .teacher-card {
@@ -735,6 +742,30 @@ h3 {
 
   .hero h1 {
     font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .hero .hero-content .eyebrow,
+  .hero .hero-copy {
+    color: var(--cream) !important;
+  }
+
+  .hero-message {
+    padding: 1rem 1.15rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, rgb(24 54 92 / 94%), rgb(24 54 92 / 84%));
+    box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+  }
+
+  .hero-message .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-message .hero-copy {
+    margin: 0;
+  }
+
+  .hero-message + .button {
+    margin-top: 1rem;
   }
 
   .company-subtitle {
