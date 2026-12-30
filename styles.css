@@ -268,7 +268,7 @@ h3 {
 
 .schedule-logo {
   display: block;
-  width: clamp(3.5rem, 7vw, 5rem);
+  width: clamp(9rem, 18vw, 11rem);
   height: auto;
   margin: 0 auto;
 }
@@ -305,10 +305,14 @@ h3 {
   background: linear-gradient(135deg, #fff8e8 0%, #edf4f8 100%);
 }
 
+.tribe-page .teacher-list {
+  background: linear-gradient(125deg, #d7e8f4 0%, #bed5e7 100%);
+}
+
 .tribe-page .teacher-card {
   padding: 2.75rem clamp(1rem, 4vw, 3rem);
   border-bottom: 2px solid #e5cf98;
-  background: linear-gradient(115deg, rgb(255 255 255 / 90%), #dce8f2);
+  background: linear-gradient(115deg, #c7dced 0%, #a9c8df 100%);
 }
 
 .tribe-page .teacher-card + .teacher-card {
